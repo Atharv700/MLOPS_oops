@@ -21,9 +21,9 @@ class chatbot:
         elif user_input == "2":
             self.signin()
         elif user_input == "3":
-            pass
+            self.write_post()
         elif user_input == "4":
-            pass
+            self.message_friend()
         else:
             exit()
 
@@ -35,7 +35,7 @@ class chatbot:
         self.username = email
         self.password = psd
 
-        print("You have Signup Successfully")
+        print("*************** You have Signup Successfully ***************")
         print("\n")
 
         self.menu()
@@ -53,7 +53,7 @@ class chatbot:
 
             if email == self.username and psd == self.password:
 
-                print("You had Signin Successfully ")
+                print("*************** You had Signin Successfully ***************")
                 self.loggedin = True
 
             else:
@@ -61,6 +61,39 @@ class chatbot:
 
         print("\n")
         self.menu()
+
+    def write_post(self):
+
+        if self.loggedin == True:
+
+            post = input("Write your post here ->")
+            print("*************** Your post is successfully posted *************** \n",post)
+
+        else:
+            print("Please Signin first to write the post")
+
+        print("\n")
+        self.menu()
+
+    def message_friend(self):
+
+        if self.loggedin == False:
+            print("Please Signin first then message friend and press 2")
+
+        else :
+
+            message = input("Enter your message here -> ")
+            friend = input("Enter your Friend name here -> ")
+
+            print(f"*************** Message : {message} is send successfully to the {friend} ***************")
+
+        print("\n")
+        self.menu()
+
+
+
+
+    
 
 
 
