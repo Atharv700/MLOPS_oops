@@ -24,4 +24,3 @@ print(type(ls))
 print(type(str))
 print(type(num))    
 
-ls.
